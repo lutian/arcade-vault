@@ -1,0 +1,55 @@
+// ===== components/game-card.tsx — card de jogo com tilt 3D no hover =====
+// Portado de references/templates/biblioteca.jsx (GameCard).
+
+"use client";
+
+import Link from "next/link";
+import { useRef } from "react";
+import type { Game } from "@/lib/data";
+
+export function GameCard({ game }: { game: Game }) {
+  const tiltRef = useRef<HTMLAnchorElement>(null);
+
+  const onMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const el = tiltRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `translateY(-6px) rotateX(${-py * 6}deg) rotateY(${px * 8}deg)`;
+  };
+
+  const onLeave = () => {
+    const el = tiltRef.current;
+    if (!el) return;
+    el.style.transform = "";
+  };
+
+  return (
+    <Link
+      ref={tiltRef}
+      href={`/jogos/${game.id}`}
+      className="card"
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+    >
+      <div className="cover">
+        <div className={"cover-bg " + game.cover} />
+        <div className="label">{game.cat}</div>
+      </div>
+      <div className="meta">
+        <div className="title">{game.title}</div>
+        <div className="desc">{game.short}</div>
+        <div className="row">
+          <div className="score-badge">
+            <span>MELHOR PONTUAÇÃO</span>
+            <b>{game.best.toLocaleString("pt-BR")}</b>
+          </div>
+          <span className={"btn " + (game.color === "magenta" ? "magenta" : game.color === "yellow" ? "yellow" : "")}>
+            JOGAR
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}

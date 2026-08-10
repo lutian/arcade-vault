@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // references/templates is the static HTML/JS prototype (plain global
+    // scripts, no imports/build step) — it's a design reference, not app
+    // code, so it isn't linted as part of this project.
+    "references/**",
   ]),
 ]);
 
