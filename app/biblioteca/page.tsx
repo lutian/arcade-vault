@@ -1,5 +1,6 @@
-// ===== app/page.tsx — Biblioteca (catálogo) =====
+// ===== app/biblioteca/page.tsx — Biblioteca (catálogo) =====
 // Portado de references/templates/biblioteca.jsx (Library).
+// Movida de "/" para "/biblioteca" na SPEC 02 (Home e Sobre).
 
 "use client";
 
@@ -7,7 +8,7 @@ import { useMemo, useState } from "react";
 import { CATS, GAMES, type Cat } from "@/lib/data";
 import { GameCard } from "@/components/game-card";
 
-export default function Home() {
+export default function BibliotecaPage() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Cat>("TODOS");
 

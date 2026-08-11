@@ -59,7 +59,7 @@ export default async function GameDetailPage(props: PageProps<"/jogos/[id]">) {
             <Link href={`/jogos/${game.id}/jogar`} className="btn xl pulse">
               ▶ JOGAR AGORA
             </Link>
-            <Link href="/" className="btn ghost lg">
+            <Link href="/biblioteca" className="btn ghost lg">
               VOLTAR AO VAULT
             </Link>
           </div>

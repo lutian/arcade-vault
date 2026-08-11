@@ -1,6 +1,6 @@
 # 02 — Home e Sobre (novas telas de landing e contato)
 
-**Estado:** Approved
+**Estado:** Implementado
 **Depende de:** SPEC 01
 **Data:** 2026-08-10
 
@@ -47,17 +47,17 @@ Nenhum dado novo é introduzido. A seção "atividade ao vivo" da Home usa um ar
 
 ## Critérios de aceitação
 
-- [ ] `/` renderiza a Home (hero, features, prévia de jogos, estatísticas, atividade ao vivo, preços/FAQ, CTA final), toda em português.
-- [ ] `/biblioteca` renderiza o que antes estava em `/` (busca + filtro por categoria), sem alteração funcional em relação à SPEC 01.
-- [ ] `/sobre` renderiza a tela Sobre com hero de missão, highlights, e formulário de contato funcional (mock): campos vazios disparam efeito de shake; preenchido e enviado, mostra a simulação de terminal com mensagem de sucesso e permite "enviar outra mensagem".
-- [ ] O Nav mostra 4 itens (Início, Biblioteca, Salão da Fama, Sobre) no desktop e no menu mobile, com a rota ativa destacada corretamente nas 7 telas do app (incluindo `/jogos/[id]` e `/jogos/[id]/jogar` destacando "Biblioteca").
-- [ ] O logo do Nav navega para `/` (Home).
-- [ ] Todos os links que antes apontavam para `/` como Biblioteca (Salão da Fama "voltar", Detalhe do jogo "voltar", sair do jogo, pós-login/cadastro/convidado) agora apontam para `/biblioteca`.
-- [ ] A seção "atividade ao vivo" da Home usa nomes de jogos que existem em `lib/data.ts` (não os nomes fictícios do protótipo original).
-- [ ] Animações de "reveal on scroll" funcionam nas seções da Home e no divisor da tela Sobre.
-- [ ] Comparação via Playwright MCP entre `references/home-about/arcade-vault-standalone.html` (file://) e o app real (`npm run dev`) mostra fidelidade visual equivalente nas telas Home e Sobre, em desktop e mobile.
-- [ ] `npm run build` conclui sem erros de tipo ou de rota.
-- [ ] Nenhuma tela nova depende de rede, API externa ou banco de dados.
+- [x] `/` renderiza a Home (hero, features, prévia de jogos, estatísticas, atividade ao vivo, preços/FAQ, CTA final), toda em português.
+- [x] `/biblioteca` renderiza o que antes estava em `/` (busca + filtro por categoria), sem alteração funcional em relação à SPEC 01.
+- [x] `/sobre` renderiza a tela Sobre com hero de missão, highlights, e formulário de contato funcional (mock): campos vazios disparam efeito de shake; preenchido e enviado, mostra a simulação de terminal com mensagem de sucesso e permite "enviar outra mensagem".
+- [x] O Nav mostra 4 itens (Início, Biblioteca, Salão da Fama, Sobre) no desktop e no menu mobile, com a rota ativa destacada corretamente nas 7 telas do app (incluindo `/jogos/[id]` e `/jogos/[id]/jogar` destacando "Biblioteca").
+- [x] O logo do Nav navega para `/` (Home).
+- [x] Todos os links que antes apontavam para `/` como Biblioteca (Salão da Fama "voltar", Detalhe do jogo "voltar", sair do jogo, pós-login/cadastro/convidado) agora apontam para `/biblioteca`.
+- [x] A seção "atividade ao vivo" da Home usa nomes de jogos que existem em `lib/data.ts` (não os nomes fictícios do protótipo original).
+- [x] Animações de "reveal on scroll" funcionam nas seções da Home e no divisor da tela Sobre.
+- [x] Comparação via Playwright MCP entre `references/home-about/arcade-vault-standalone.html` (file://) e o app real (`npm run dev`) mostra fidelidade visual equivalente nas telas Home e Sobre, em desktop e mobile.
+- [x] `npm run build` conclui sem erros de tipo ou de rota.
+- [x] Nenhuma tela nova depende de rede, API externa ou banco de dados.
 
 ## Decisões tomadas e descartadas
 
