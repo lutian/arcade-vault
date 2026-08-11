@@ -14,8 +14,10 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const { user, signOut } = useSession();
 
-  const isBiblioteca = pathname === "/" || pathname.startsWith("/jogos");
+  const isHome = pathname === "/";
+  const isBiblioteca = pathname === "/biblioteca" || pathname.startsWith("/jogos");
   const isSalao = pathname === "/salao-da-fama";
+  const isSobre = pathname === "/sobre";
   const isLogin = pathname === "/login";
 
   const close = () => setOpen(false);
@@ -30,11 +32,17 @@ export function Nav() {
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={isBiblioteca ? "active" : ""}>
+          <Link href="/" className={isHome ? "active" : ""}>
+            Início
+          </Link>
+          <Link href="/biblioteca" className={isBiblioteca ? "active" : ""}>
             Biblioteca
           </Link>
           <Link href="/salao-da-fama" className={isSalao ? "active" : ""}>
             Salão da Fama
+          </Link>
+          <Link href="/sobre" className={isSobre ? "active" : ""}>
+            Sobre
           </Link>
         </div>
         <div className="spacer" />
@@ -68,11 +76,17 @@ export function Nav() {
         <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
           MENU
         </div>
-        <Link href="/" className={isBiblioteca ? "active" : ""} onClick={close}>
+        <Link href="/" className={isHome ? "active" : ""} onClick={close}>
+          Início
+        </Link>
+        <Link href="/biblioteca" className={isBiblioteca ? "active" : ""} onClick={close}>
           Biblioteca
         </Link>
         <Link href="/salao-da-fama" className={isSalao ? "active" : ""} onClick={close}>
           Salão da Fama
+        </Link>
+        <Link href="/sobre" className={isSobre ? "active" : ""} onClick={close}>
+          Sobre
         </Link>
         <Link href="/login" className={isLogin ? "active" : ""} onClick={close}>
           {user ? "Conta" : "Entrar"}
